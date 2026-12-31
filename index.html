@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="studio">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Pole Flow Quest" />
+  <title>Pole Flow Quest — Hypermobile Pole &amp; Conditioning Deck</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- ==================== TOP STUDIO HEADER ==================== -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-emblem" aria-hidden="true">✨</div>
+        <div>
+          <h1 class="brand-title">Pole Flow Quest</h1>
+          <p class="brand-sub" id="headerRankText">Lv. 1 Base Explorer · Hypermobile Pole Studio</p>
+        </div>
+      </div>
+
+      <div class="topbar-status">
+        <div class="floor-pill" id="headerFloorPill" title="Rolling 7-day minimum floor">
+          <span class="floor-dot"></span>
+          <span id="headerFloorText">Floor: 0 / 2</span>
+        </div>
+        <div class="xp-pill">
+          <span id="headerXpText">0 XP</span>
+        </div>
+        <button class="icon-btn" id="btnSoundToggle" title="Toggle studio chimes" aria-label="Toggle sound">🔊</button>
+        <button class="icon-btn" id="btnThemeToggle" title="Switch Studio Light / Velvet Night" aria-label="Toggle theme">🌙</button>
+      </div>
+    </header>
+
+    <!-- ==================== NAVIGATION ==================== -->
+    <nav class="nav-tabs" role="tablist" aria-label="Pole Flow Quest sections">
+      <button class="nav-tab active" data-tab="deck" role="tab" aria-selected="true">
+        <span class="nav-icon">✨</span>
+        <span>Pole Deck</span>
+      </button>
+      <button class="nav-tab" data-tab="spinner" role="tab" aria-selected="false">
+        <span class="nav-icon">🎲</span>
+        <span>Combo Spinner</span>
+      </button>
+      <button class="nav-tab" data-tab="syllabus" role="tab" aria-selected="false">
+        <span class="nav-icon">📖</span>
+        <span>7-Cat Syllabus</span>
+      </button>
+      <button class="nav-tab" data-tab="armor" role="tab" aria-selected="false">
+        <span class="nav-icon">🛡️</span>
+        <span>Pole Armor</span>
+      </button>
+    </nav>
+
+    <main class="main-content">
+
+      <!-- ==================== VIEW 1: POLE DECK ==================== -->
+      <section class="view active" id="view-deck" aria-label="Pole Deck">
+        <!-- CLEAR MISSION + NEXT STEP HERO -->
+        <div class="panel mission-panel">
+          <div class="mission-top">
+            <div class="mission-copy">
+              <div class="hero-eyebrow">Goal · Active Pole Strength Without Joint Strain</div>
+              <h2 class="mission-title" id="missionHeading">Today’s 10-Min Pole Session</h2>
+              <p class="mission-sub">
+                Keep <strong>soft elbows</strong>, <strong>pack shoulder blades down</strong> before loading, and transfer weight slowly over 2 seconds. Hit <strong>2 short sessions a week</strong> — stopping early before shaking always counts.
+              </p>
+            </div>
+            <div class="mission-cta-col">
+              <button class="btn-accent btn-hero-start" id="btnStartSession">▶ Start Guided Session</button>
+              <div class="mission-sub-actions">
+                <button class="btn-ghost-sm" id="btnRollDeck">🎲 Deal New</button>
+                <button class="btn-ghost-sm" id="btnQuickComplete">✓ Quick Log</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="mission-goal-strip">
+            <div class="mission-goal-progress">
+              <span id="missionGoalLabel">Weekly Pole Goal: 0 of 2 sessions</span>
+              <div class="mini-goal-bar"><div class="mini-goal-fill" id="missionGoalFill"></div></div>
+            </div>
+            <div class="mission-next-pill" id="missionNextFocus">Next focus: ⚓ Closed-Chain Base</div>
+          </div>
+
+          <!-- Compact Settings Summary Bar -->
+          <div class="summary-bar">
+            <div class="summary-pills" id="settingsSummaryPills"></div>
+            <div class="summary-toggles">
+              <button class="btn-secondary btn-compact" id="btnToggleCustomize" aria-expanded="false">⚙ Customize ▾</button>
+              <button class="btn-secondary btn-compact" id="btnTogglePresets" aria-expanded="false">📋 Presets ▾</button>
+            </div>
+          </div>
+
+          <!-- Collapsible Customize Drawer -->
+          <div class="collapsible-drawer hidden" id="customizeDrawer">
+            <div class="checkin-grid">
+              <div class="control-group">
+                <label class="control-label">Pole Mode</label>
+                <div class="segmented" id="modeSelector">
+                  <button class="seg-btn active" data-mode="static">🏛️ Static</button>
+                  <button class="seg-btn" data-mode="spin">🌀 Spin</button>
+                  <button class="seg-btn" data-mode="floor">🌊 Base / Floor</button>
+                </div>
+                <p class="control-hint" id="modeHint"></p>
+              </div>
+
+              <div class="control-group">
+                <label class="control-label">Level</label>
+                <div class="segmented" id="levelSelector">
+                  <button class="seg-btn active" data-level="beginner">🌿 Beginner</button>
+                  <button class="seg-btn" data-level="intermediate">⚖️ Interm.</button>
+                  <button class="seg-btn" data-level="advanced">💎 Adv.</button>
+                </div>
+                <p class="control-hint" id="levelHint"></p>
+              </div>
+
+              <div class="control-group">
+                <label class="control-label">Session Length</label>
+                <div class="segmented" id="durationSelector">
+                  <button class="seg-btn" data-duration="5">5m · 2x</button>
+                  <button class="seg-btn active" data-duration="10">10m · 3x</button>
+                  <button class="seg-btn" data-duration="15">15m · 4x</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="joint-checkin">
+              <div class="joint-checkin-header">
+                <span class="control-label">Joint Guard <span class="muted-inline">(tap any tender joint today to auto-protect)</span></span>
+                <button class="btn-link hidden" id="btnClearJoints">Clear all</button>
+              </div>
+              <div class="joint-chips" id="jointChips"></div>
+            </div>
+
+            <div class="deck-roll-bar">
+              <div class="bucket-filter-wrap">
+                <select id="focusPillarSelect" class="studio-select" aria-label="Focus pillar">
+                  <option value="balanced">🎯 Smart Balanced Pole Session</option>
+                  <option value="ckc">⚓ Focus: Closed-Chain Base (Feet on Floor)</option>
+                  <option value="proprioception">🧭 Focus: Grip &amp; Proprioception</option>
+                  <option value="low_flow">🌊 Focus: Low Flow &amp; Floorwork</option>
+                  <option value="conditioning">🛡️ Focus: Pole Armor Conditioning</option>
+                  <option value="holds_spins">✨ Focus: Contact Holds &amp; Spins</option>
+                </select>
+              </div>
+              <button class="btn-primary" id="btnRollDeckDrawer"><span>🎲</span> Apply &amp; Deal</button>
+            </div>
+          </div>
+
+          <!-- Collapsible 1-Tap Pole Presets Drawer -->
+          <div class="collapsible-drawer hidden" id="presetsDrawer">
+            <div class="drawer-header-note">Tap any ready-made pole micro-session to load it immediately:</div>
+            <div class="menu-strip" id="quickMenusStrip"></div>
+          </div>
+        </div>
+
+        <!-- Active Pole Deck (Right above the fold!) -->
+        <div class="section-block">
+          <div class="deck-header">
+            <div>
+              <h2 class="section-title" id="deckTitle">Your Pole Flow Deck</h2>
+              <p class="section-meta" id="deckSubtitle">Review your cards below, swap any move in one tap, or press Start above.</p>
+            </div>
+            <div class="deck-header-actions">
+              <button class="btn-secondary" id="btnAddCard">＋ Add Card</button>
+            </div>
+          </div>
+          <div class="cards-grid" id="activeDeckGrid"></div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 2: COMBO SPINNER ==================== -->
+      <section class="view" id="view-spinner" aria-label="Pole Combo Spinner">
+        <div class="panel">
+          <div class="panel-header-row">
+            <div>
+              <div class="hero-eyebrow">Creative Flow Lab</div>
+              <h2 class="section-title">Hypermobile Pole Combo Spinner</h2>
+              <p class="muted-text">Spin a safe 2-, 3-, or 4-move flow, lock favorites, reroll individual slots, and send straight to your Deck.</p>
+            </div>
+            <div class="spinner-controls-inline">
+              <select id="spinLevelSelect" class="studio-select">
+                <option value="beginner">Beginner (Safest)</option>
+                <option value="intermediate">Intermediate</option>
+                <option value="advanced">Advanced (Earn First)</option>
+              </select>
+              <select id="spinCountSelect" class="studio-select">
+                <option value="2">2 Moves</option>
+                <option value="3" selected>3 Moves</option>
+                <option value="4">4 Moves</option>
+              </select>
+              <button class="btn-primary" id="btnSpinCombo">🎲 Spin Combo</button>
+            </div>
+          </div>
+
+          <div class="spinner-cat-toggles" id="spinCatToggles"></div>
+
+          <div class="pole-tip-callout">
+            <strong>🧭 Proprioception Trick:</strong>
+            <span id="spinnerProprioTip"></span>
+          </div>
+
+          <div class="combo-slots-grid" id="comboSlotsGrid"></div>
+
+          <div class="combo-actions-bar">
+            <button class="btn-secondary" id="btnSpinUnlocked">🎲 Reroll Unlocked Slots</button>
+            <button class="btn-accent" id="btnSendComboToDeck">Send Combo to Pole Deck →</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3 class="section-title" style="margin-bottom:10px;">4 Golden Pole Cues for Every Combo</h3>
+          <div class="pole-cues-bar" id="spinnerCoreCues"></div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 3: 7-CATEGORY SYLLABUS ==================== -->
+      <section class="view" id="view-syllabus" aria-label="7-Category Pole Syllabus">
+        <div class="panel codex-toolbar">
+          <div class="codex-search-row">
+            <input type="search" id="syllabusSearch" class="studio-input" placeholder="Search pole moves (e.g. body wave, Gemini, fireman, scap, split)..." />
+            <button class="btn-primary" id="btnOpenCustomMove">＋ Custom Move</button>
+          </div>
+          <div class="codex-filters" id="syllabusLevelFilter">
+            <button class="chip active" data-syl-level="all">All Levels</button>
+            <button class="chip" data-syl-level="beginner">🌿 Beginner</button>
+            <button class="chip" data-syl-level="intermediate">⚖️ Intermediate</button>
+            <button class="chip" data-syl-level="advanced">💎 Advanced</button>
+            <button class="chip" data-syl-level="earned">✓ Earned Moves</button>
+          </div>
+          <p class="muted-text" style="margin-top:8px;">
+            Tap <strong>＋</strong> to add any move to today’s Pole Deck, or tap <strong>✓</strong> to track moves you have safely earned with muscular control.
+          </p>
+        </div>
+
+        <div class="pole-categories-grid" id="syllabusGrid"></div>
+      </section>
+
+      <!-- ==================== VIEW 4: POLE ARMOR (PROGRESSION) ==================== -->
+      <section class="view" id="view-armor" aria-label="Pole Armor and Progress">
+        <div class="armor-top-grid">
+          <div class="panel hero-sheet">
+            <div class="hero-row">
+              <div class="hero-avatar" id="heroRankIcon">🌱</div>
+              <div class="hero-info">
+                <div class="hero-eyebrow">Pole Tensegrity Rank</div>
+                <h2 class="hero-title" id="heroRankTitle">Lv. 1 · Base Explorer</h2>
+                <div class="xp-bar-track">
+                  <div class="xp-bar-fill" id="heroXpFill"></div>
+                </div>
+                <div class="xp-bar-meta">
+                  <span id="heroXpCurrent">0 XP</span>
+                  <span id="heroXpNext">120 XP to next rank</span>
+                </div>
+              </div>
+            </div>
+            <div class="hero-stats-row">
+              <div class="mini-stat">
+                <span class="mini-stat-val" id="statSessions">0</span>
+                <span class="mini-stat-label">Pole Sessions</span>
+              </div>
+              <div class="mini-stat">
+                <span class="mini-stat-val" id="statEarned">0</span>
+                <span class="mini-stat-label">Moves Earned</span>
+              </div>
+              <div class="mini-stat">
+                <span class="mini-stat-val" id="statSmartStops">0</span>
+                <span class="mini-stat-label">Smart Stops</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel floor-panel">
+            <div class="panel-header-row">
+              <div>
+                <div class="hero-eyebrow">Guilt-Free Consistency</div>
+                <h2 class="section-title">Weekly Pole Floor</h2>
+              </div>
+              <div class="floor-adjust">
+                <span class="muted-inline">Floor:</span>
+                <button class="step-btn" id="btnFloorMinus" aria-label="Decrease weekly floor">−</button>
+                <strong id="floorTargetDisplay">2</strong>
+                <button class="step-btn" id="btnFloorPlus" aria-label="Increase weekly floor">＋</button>
+              </div>
+            </div>
+            <p class="floor-copy" id="floorStatusCopy"></p>
+            <div class="floor-meter-track">
+              <div class="floor-meter-fill" id="floorMeterFill"></div>
+            </div>
+            <div class="backup-row-inline">
+              <button class="btn-ghost-sm" id="btnExportData">⬇ Export Backup</button>
+              <label class="btn-ghost-sm file-upload-label">
+                ⬆ Import Backup
+                <input type="file" id="inputImportData" accept=".json" hidden />
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-block">
+          <div class="section-header">
+            <h2 class="section-title">Rolling 7-Day Pole Armor Rings</h2>
+            <span class="section-meta">Tap any ring to deal a focused Pole Deck</span>
+          </div>
+          <div class="armor-rings-grid" id="armorRingsGrid"></div>
+        </div>
+
+        <div class="section-block">
+          <div class="section-header">
+            <h2 class="section-title">Pole Studio Badges</h2>
+            <span class="section-meta" id="badgesCountMeta">0 / 8 unlocked</span>
+          </div>
+          <div class="badges-grid" id="badgesGrid"></div>
+        </div>
+
+        <div class="panel">
+          <h2 class="section-title" style="margin-bottom:10px;">Recent Pole Log</h2>
+          <div class="history-list" id="historyList"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ==================== MODAL: GUIDED SESSION RUNNER ==================== -->
+  <div class="modal-backdrop hidden" id="runnerModal" role="dialog" aria-modal="true" aria-labelledby="runnerMoveName">
+    <div class="modal-sheet runner-sheet">
+      <div class="runner-topbar">
+        <div class="runner-progress-dots" id="runnerDots"></div>
+        <div class="runner-top-actions">
+          <button class="btn-ghost-sm" id="btnRunnerSwap">🎲 Swap Move</button>
+          <button class="icon-btn" id="btnRunnerClose" aria-label="Exit session">✕</button>
+        </div>
+      </div>
+
+      <div class="runner-body">
+        <div class="runner-meta-row" id="runnerMetaBadges"></div>
+        <h2 class="runner-title" id="runnerMoveName">Move Name</h2>
+        <div class="runner-set-pill" id="runnerSetPill">Set 1 of 2</div>
+
+        <div class="pacer-stage">
+          <div class="pacer-orb-shell">
+            <div class="pacer-orb" id="pacerOrb">
+              <div class="pacer-orb-inner">
+                <div class="pacer-phase-label" id="pacerPhaseLabel">Ready</div>
+                <div class="pacer-count" id="pacerCount">—</div>
+                <div class="pacer-sub" id="pacerSub">Tap Start Pacer</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="pacer-controls">
+            <button class="btn-primary" id="btnPacerPlay">▶ Start Pacer</button>
+            <button class="btn-secondary" id="btnPacerReset">↺ Reset</button>
+            <button class="btn-secondary" id="btnPacerSound">🔔 Chimes On</button>
+          </div>
+        </div>
+
+        <div class="runner-cues-grid">
+          <div class="cue-box">
+            <div class="cue-box-title">✨ Soft-Elbow &amp; Form Cue</div>
+            <p id="runnerFormCue"></p>
+          </div>
+          <div class="cue-box cue-breath">
+            <div class="cue-box-title">🌬️ Breath &amp; Hypermobility Note</div>
+            <p id="runnerBreathCue"></p>
+          </div>
+        </div>
+        <div class="runner-tip" id="runnerSafetyTip"></div>
+      </div>
+
+      <div class="runner-footer">
+        <button class="btn-wise" id="btnBankEarly">🧠 Form Felt Shaky — Bank Early &amp; Win</button>
+        <div class="runner-nav-btns">
+          <button class="btn-secondary" id="btnRunnerPrev">← Back</button>
+          <button class="btn-accent" id="btnRunnerNext">Next →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: PICKER ==================== -->
+  <div class="modal-backdrop hidden" id="pickerModal" role="dialog" aria-modal="true" aria-labelledby="pickerTitle">
+    <div class="modal-sheet picker-sheet">
+      <div class="modal-header">
+        <div>
+          <h3 id="pickerTitle">Choose Replacement Pole Card</h3>
+          <p class="muted-text">Filtered for your current mode, level &amp; joint guard.</p>
+        </div>
+        <button class="icon-btn" id="btnPickerClose" aria-label="Close">✕</button>
+      </div>
+      <div class="picker-search-bar">
+        <input type="search" id="pickerSearch" class="studio-input" placeholder="Search pole drills..." />
+        <label class="checkbox-inline">
+          <input type="checkbox" id="pickerShowAll" />
+          <span>Show all</span>
+        </label>
+      </div>
+      <div class="picker-list" id="pickerList"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: QUEST COMPLETE ==================== -->
+  <div class="modal-backdrop hidden" id="completeModal" role="dialog" aria-modal="true" aria-labelledby="completeHeading">
+    <div class="modal-sheet complete-sheet">
+      <div class="complete-emblem" id="completeEmblem">✨</div>
+      <h2 id="completeHeading">Pole Session Banked!</h2>
+      <p class="complete-subtitle" id="completeSubtitle">Active muscular control reinforced.</p>
+      <div class="complete-rewards" id="completeRewards"></div>
+      <div class="complete-badges hidden" id="completeNewBadges"></div>
+      <div class="complete-next-step" id="completeNextStep"></div>
+      <button class="btn-accent btn-full" id="btnCloseComplete">Return to Pole Deck</button>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: CUSTOM POLE MOVE ==================== -->
+  <div class="modal-backdrop hidden" id="customMoveModal" role="dialog" aria-modal="true" aria-labelledby="customMoveTitle">
+    <div class="modal-sheet picker-sheet">
+      <div class="modal-header">
+        <div>
+          <h3 id="customMoveTitle">Add Custom Pole Drill</h3>
+          <p class="muted-text">Add your studio’s favorite transition, spin prep, or conditioning drill.</p>
+        </div>
+        <button class="icon-btn" id="btnCustomClose" aria-label="Close">✕</button>
+      </div>
+      <form id="customMoveForm" class="custom-form">
+        <label class="form-field">
+          <span>Move Name *</span>
+          <input type="text" id="cmName" class="studio-input" required placeholder="e.g. Slow Jasmine Entry" />
+        </label>
+        <div class="form-row-2">
+          <label class="form-field">
+            <span>Pole Pillar</span>
+            <select id="cmPillar" class="studio-select">
+              <option value="ckc">⚓ Closed-Chain Base</option>
+              <option value="proprioception">🧭 Grip &amp; Sense</option>
+              <option value="low_flow">🌊 Low Flow</option>
+              <option value="conditioning">🛡️ Pole Armor</option>
+              <option value="holds_spins">✨ Holds &amp; Spins</option>
+            </select>
+          </label>
+          <label class="form-field">
+            <span>Level</span>
+            <select id="cmLevel" class="studio-select">
+              <option value="beginner">🌿 Beginner</option>
+              <option value="intermediate">⚖️ Intermediate</option>
+              <option value="advanced">💎 Advanced</option>
+            </select>
+          </label>
+        </div>
+        <label class="form-field">
+          <span>Pacer Style</span>
+          <select id="cmPacer" class="studio-select">
+            <option value="flow">Guided Flow Timer (45s)</option>
+            <option value="tempo">Slow Tempo (2s up · 1s · 3s down)</option>
+            <option value="hold">Isometric Hold (20s)</option>
+          </select>
+        </label>
+        <label class="form-field">
+          <span>Soft-Elbow / Hypermobility Cue</span>
+          <textarea id="cmCues" class="studio-textarea" rows="2" placeholder="Set shoulder blade down, micro-bend elbows, transfer weight slowly..."></textarea>
+        </label>
+        <button type="submit" class="btn-primary btn-full">Save &amp; Add to Deck</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="audio.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
